@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a09">
+  <meta name="description" content="Portfolio of Phanuphong Ruphinit — IT Student, Data Science">
+  <title>THE ASHEN ARCHIVE — Phanuphong Ruphinit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#home">ข้ามไปยังเนื้อหาหลัก</a>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas class="ember-canvas" id="emberCanvas" aria-hidden="true"></canvas>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"><span></span></div>
+  <div class="loader" id="loader" aria-label="หน้าเริ่มต้น">
+    <div class="loader-mark">✦</div>
+    <div class="loader-fire" aria-hidden="true"><i></i><b></b><em></em></div>
+    <p class="eyebrow">A NEW JOURNEY BEGINS</p>
+    <h1>THE ASHEN ARCHIVE</h1>
+    <p class="loader-copy">ทุกการเดินทาง เริ่มต้นจากประกายไฟเล็ก ๆ</p>
+    <div class="loader-actions">
+      <button class="btn btn-primary" id="beginJourney">เริ่มการเดินทาง <span>↗</span></button>
+      <button class="text-btn" id="skipLoader">ข้าม</button>
+    </div>
+    <div class="loader-bottom">PORTFOLIO · PHANUPHONG RUPHINIT</div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="กลับหน้าแรก"><span class="brand-symbol">✦</span><span>ASHEN <small>ARCHIVE</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="เปิดเมนู"><span></span><span></span><span></span></button>
+    <nav id="mainNav" class="main-nav" aria-label="เมนูหลัก">
+      <a href="#home" class="nav-link active">หน้าแรก</a>
+      <a href="#status" class="nav-link">สถานะ</a>
+      <a href="#skills" class="nav-link">ทักษะ</a>
+      <a href="#quests" class="nav-link">ภารกิจ</a>
+      <a href="#journey" class="nav-link">เส้นทาง</a>
+      <a href="#contact" class="nav-link">ติดต่อ</a>
+    </nav>
+    <div class="header-tools"><button class="icon-btn" id="motionToggle" aria-pressed="false" title="ปิดแอนิเมชัน" aria-label="ปิดแอนิเมชัน">◌</button><span class="header-status"><i></i> AVAILABLE FOR INTERNSHIP</span></div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home" data-section="HOME">
+      <div class="hero-bg" aria-hidden="true">
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/bonfire-poster.jpg" aria-hidden="true">
+          <source src="assets/bonfire-scene.mp4" type="video/mp4">
+        </video>
+        <div class="video-vignette"></div><div class="video-scanline"></div>
+        <div class="moon"></div><div class="arch arch-outer"></div><div class="arch arch-inner"></div><div class="stairs"></div><div class="hero-haze"></div>
+      </div>
+      <div class="hero-content">
+        <div class="scene-label"><i></i><span>FIELD RECORDING · THE LAST BONFIRE</span><b>LIVE SCENE</b></div>
+        <p class="eyebrow reveal">THE CHRONICLE OF A SEEKER <span>— 001</span></p>
+        <h1 class="hero-title reveal"><span>PHANUPHONG</span><span class="gold-text">RUPHINIT</span></h1>
+        <p class="hero-thai reveal" data-bind="thaiName">ภาณุพงศ์ รูพินิจ</p>
+        <p class="hero-university reveal"><span>✦ UNIVERSITY</span><strong data-bind="university">มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</strong></p>
+        <p class="hero-tagline reveal" data-bind="tagline">Forged through curiosity. Driven by creation.</p>
+        <div class="hero-actions reveal"><a class="btn btn-primary" href="#quests">สำรวจผลงาน <span>↗</span></a><a class="btn btn-ghost" href="#status">รู้จักฉัน</a></div>
+        <div class="hero-bars reveal">
+          <div class="stat-bar"><div><span>FOCUS</span><b>LEARNING</b></div><span class="bar-track"><i style="--bar:72%"></i></span></div>
+          <div class="stat-bar"><div><span>WILL</span><b>BUILDING</b></div><span class="bar-track"><i style="--bar:82%"></i></span></div>
+          <div class="stat-bar"><div><span>ENDURANCE</span><b>GROWING</b></div><span class="bar-track"><i style="--bar:68%"></i></span></div>
+        </div>
+      </div>
+      <div class="hero-portrait reveal">
+        <button class="portrait-flip" id="portraitFlip" type="button" aria-label="พลิกการ์ดโปรไฟล์เพื่อดูตัวละครนักผจญภัย" aria-pressed="false">
+          <span class="portrait-flip-inner">
+            <span class="portrait-face portrait-front"><span class="portrait-frame"><img src="assets/profile.png" alt="รูปโปรไฟล์จริง" onerror="this.style.display='none';this.parentElement.classList.add('portrait-fallback')"><span class="portrait-fallback-text">THE SEEKER</span></span><span class="portrait-face-label">IDENTITY · REAL WORLD</span></span>
+            <span class="portrait-face portrait-back"><img src="assets/pixel-adventurer.png" alt="ตัวละครนักผจญภัยพิกเซลถือดาบที่ออกแบบจากลักษณะรูปโปรไฟล์"><span class="portrait-back-label">ASHEN ADVENTURER</span><span class="portrait-back-hint">✦ CLICK TO RETURN ✦</span></span>
+          </span>
+        </button>
+        <div class="portrait-caption"><span>THE SEEKER</span><small>HOVER · TILT / CLICK · FLIP</small></div>
+      </div>
+      
+      <div class="scroll-cue"><span></span> SCROLL TO DESCEND</div>
+      <span class="hero-index">01 / 06</span><span class="hero-coordinate">ASHEN SANCTUARY <i>·</i> EST. 2026</span>
+    </section>
+
+    <section class="section status-section" id="status" data-section="STATUS">
+      <div class="section-heading"><p class="eyebrow">CHARACTER RECORD · 002</p><h2>สถานะตัวละคร <span>CHARACTER STATUS</span></h2><div class="heading-rule"></div></div>
+      <div class="status-layout">
+        <article class="panel character-card reveal"><div class="panel-top"><span>✦ CHARACTER PROFILE</span><span class="tiny-seal">III</span></div><div class="character-main"><div class="mini-portrait"><img src="assets/profile.png" alt="รูปโปรไฟล์"></div><div><p class="eyebrow">THE SEEKER</p><h3 data-bind="name">Phanuphong Ruphinit</h3><p class="muted" data-bind="role">IT STUDENT · DATA SCIENCE</p></div></div><dl class="record-list"><div><dt>อาชีพ / CLASS</dt><dd>IT STUDENT</dd></div><div><dt>มหาวิทยาลัย / UNIVERSITY</dt><dd data-bind="university">มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</dd></div><div><dt>คณะ / FACULTY</dt><dd data-bind="faculty">คณะเทคโนโลยีและการจัดการอุตสาหกรรม</dd></div><div><dt>สาขา / MAJOR</dt><dd data-bind="major">สาขาเทคโนโลยีสารสนเทศ (IT)</dd></div><div><dt>ระดับ / LEVEL</dt><dd data-bind="year">ปี 3</dd></div><div><dt>เป้าหมาย / PURPOSE</dt><dd data-bind="target">[ตำแหน่งฝึกงานที่สนใจ]</dd></div></dl><div class="panel-bottom">“EVERY SKILL IS A WEAPON. EVERY PROJECT, A TRIAL.”</div></article>
+        <article class="panel radar-panel reveal"><div class="panel-top"><span>✦ ATTRIBUTE CHART</span><span class="muted">ILLUSTRATIVE</span></div><div class="radar-wrap"><svg class="radar" viewBox="0 0 360 310" role="img" aria-label="กราฟคุณลักษณะเชิงแนวคิด ไม่ใช่คะแนนประเมิน"><g class="radar-grid"><polygon points="180,35 292,116 249,248 111,248 68,116"/><polygon points="180,72 264,133 232,230 128,230 96,133"/><polygon points="180,109 236,150 215,211 145,211 124,150"/><path d="M180 35V248M68 116L249 248M292 116L111 248M180 35L111 248M180 35L249 248"/></g><polygon class="radar-fill" points="180,82 245,144 220,218 142,218 110,143"/><g class="radar-labels"><text x="180" y="20" text-anchor="middle">LEARNING</text><text x="310" y="111">LOGIC</text><text x="260" y="274">CREATIVITY</text><text x="100" y="274" text-anchor="end">FOCUS</text><text x="48" y="111" text-anchor="end">ADAPT</text></g></svg></div><p class="radar-note">แผนภาพแนวคิดสำหรับนำเสนอคุณลักษณะ ยังไม่มีคะแนนประเมินจริง</p><div class="attribute-tags"><span>CURIOUS MIND</span><span>PROBLEM SOLVER</span><span>CONTINUOUS LEARNING</span></div></article>
+      </div>
+      <div class="quote-line reveal"><span>✦</span> “A journey of a thousand miles begins with a single step.” <span>✦</span></div>
+    </section>
+
+    <section class="section skills-section" id="skills" data-section="SKILLS">
+      <div class="section-heading"><p class="eyebrow">INVENTORY · 003</p><h2>คลังทักษะ <span>THE INVENTORY</span></h2><div class="heading-rule"></div><p class="section-intro">เครื่องมือที่รวบรวมไว้ระหว่างการเดินทาง เลือกหมวดหมู่เพื่อสำรวจไอเทม</p></div>
+      <div class="filter-row" role="group" aria-label="กรองหมวดหมู่ทักษะ"><button class="filter-btn selected" data-filter="all">ทั้งหมด</button><button class="filter-btn" data-filter="code">Programming</button><button class="filter-btn" data-filter="web">Web</button><button class="filter-btn" data-filter="data">Database</button><button class="filter-btn" data-filter="design">Design</button><button class="filter-btn" data-filter="media">Media</button></div>
+      <div class="inventory-layout"><div class="inventory-grid" id="skillGrid" aria-live="polite"></div><aside class="panel item-detail" id="skillDetail"><div class="detail-icon">✧</div><p class="eyebrow">ITEM DESCRIPTION</p><h3>เลือกทักษะเพื่อดูรายละเอียด</h3><p class="muted">กดที่ช่องไอเทมเพื่ออ่านคำอธิบายและโปรเจกต์ที่เกี่ยวข้อง</p><div class="detail-divider"></div><span class="detail-level">LEVEL · [ยังไม่ระบุ]</span><div id="skillProjects" class="related-projects"></div></aside></div>
+    </section>
+
+    <section class="section quests-section" id="quests" data-section="QUESTS">
+      <div class="section-heading"><p class="eyebrow">FIELD JOURNAL · 004</p><h2>ภารกิจ <span>QUEST LOG</span></h2><div class="heading-rule"></div><p class="section-intro">ทุกโปรเจกต์คือบททดสอบของการเรียนรู้ เปิดบันทึกภารกิจเพื่อดูรายละเอียด</p></div>
+      <div class="quest-list" id="questList"></div>
+    </section>
+
+    <section class="section journey-section" id="journey" data-section="JOURNEY">
+      <div class="section-heading"><p class="eyebrow">THE LONG ROAD · 005</p><h2>เส้นทาง <span>THE JOURNEY</span></h2><div class="heading-rule"></div><p class="section-intro">เส้นทางการศึกษาและการเติบโตที่ยังคงดำเนินต่อไป</p></div>
+      <div class="journey-map"><div class="journey-path"><span class="path-progress"></span></div><div class="journey-stops" id="journeyStops"></div></div>
+    </section>
+
+    <section class="section contact-section" id="contact" data-section="CONTACT">
+      <div class="contact-backdrop" aria-hidden="true"></div><div class="section-heading"><p class="eyebrow">LAST BONFIRE · 006</p><h2>จุดพักแรม <span>LEAVE A MESSAGE</span></h2><div class="heading-rule"></div><p class="section-intro">หากต้องการพูดคุยเกี่ยวกับโอกาสฝึกงานหรือผลงาน สามารถติดต่อได้ที่นี่</p></div>
+      <div class="contact-card panel reveal"><div class="contact-fire"><div class="flame flame-one"></div><div class="flame flame-two"></div><div class="logs"></div></div><p class="eyebrow">THE NEXT CHAPTER AWAITS</p><h3 data-bind="name">Phanuphong Ruphinit</h3><p class="muted" data-bind="target">[ตำแหน่งฝึกงานที่สนใจ]</p><div class="contact-actions"><button class="btn btn-primary" id="copyEmail">คัดลอกอีเมล <span>✉</span></button><a class="btn btn-ghost" id="githubLink" href="https://github.com/Phanuphong09" target="_blank" rel="noopener">GitHub ↗</a><a class="btn btn-ghost" id="linkedinLink" href="#" target="_blank" rel="noopener">LinkedIn ↗</a></div><p class="contact-email" id="emailText">nl0926646174@gmail.com</p><p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p></div>
+      <footer class="site-footer"><span>THE ASHEN ARCHIVE</span><span>BUILT WITH CURIOSITY · 2026</span><a href="#home">BACK TO THE BEGINNING ↑</a></footer>
+    </section>
+  </main>
+
+  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal></div><div class="modal-panel panel" role="document"><button class="modal-close" id="modalClose" aria-label="ปิดหน้าต่าง">×</button><p class="eyebrow">QUEST DETAILS</p><h2 id="modalTitle">PROJECT TITLE</h2><p class="modal-subtitle" id="modalSubtitle"></p><div class="boss-bar"><div><span>BOSS HP / PROJECT PROGRESS</span><b id="bossPercent">100%</b></div><div class="boss-track"><i id="bossFill"></i></div><strong id="questState">QUEST CLEARED</strong></div><div class="modal-columns"><div><h3>THE CHALLENGE</h3><p id="modalProblem"></p><h3>THE SOLUTION</h3><p id="modalSolution"></p></div><div><h3>MY ROLE</h3><p id="modalRole"></p><h3>TECHNOLOGIES</h3><div id="modalTech" class="tech-tags"></div></div></div><div class="modal-links"><a id="modalGithub" class="btn btn-primary" target="_blank" rel="noopener">VIEW GITHUB ↗</a><a id="modalDemo" class="btn btn-ghost" target="_blank" rel="noopener" hidden>LIVE DEMO ↗</a></div></div>
+  </div>
+  <div class="transition-sweep" id="transitionSweep" aria-hidden="true"><span></span><i></i></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="data.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
